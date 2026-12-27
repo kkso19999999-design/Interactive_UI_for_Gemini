@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Interactive_UI_for_Gemini</string>
+    <string name="nav_live">Live</string>
+    <string name="nav_canvases">Canvases</string>
+    <string name="nav_skills">Skills</string>
+    <string name="nav_offline">Offline</string>
+    <string name="cd_reload">Reload page</string>
+    <string name="cd_save_snapshot">Save offline snapshot</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_open_canvas">Open canvas preview</string>
+    <string name="cd_share_canvas">Share canvas code</string>
+    <string name="cd_export_canvas">Export canvas file</string>
+    <string name="cd_paste_canvas">Paste HTML or SVG canvas</string>
+    <string name="cd_close_drawer">Close drawer</string>
+    <string name="cd_replay_canvas">Replay animation</string>
+    <string name="cd_delete_item">Delete item</string>
+    <string name="cd_empty_canvases">Translucent glass canvas layers illustration</string>
+    <string name="cd_empty_offline">Stacked obsidian glass archive plates illustration</string>
+</resources>

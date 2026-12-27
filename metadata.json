@@ -1,0 +1,6 @@
+{
+  "name": "Interactive_UI_for_Gemini",
+  "description": "An Obsidian Studio web container for gemini.google.com with skill prompt injection, inline and full-screen sandboxed HTML/SVG multi-canvas previews, adaptive Web UI sync, and MHTML plus structured offline chat snapshots.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive_UI_for_Gemini Studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-32.png" alt="Logo" class="brand-icon">
+      <div>
+        <h1>Interactive_UI_for_Gemini</h1>
+        <div id="syncStatus" class="sync-line"><span class="dot"></span><span>Connecting…</span></div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="openSidePanelBtn" class="icon-btn" title="Open Side Panel">Side</button>
+      <button id="openFullTabBtn" class="icon-btn" title="Open in full browser tab">Tab</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="live">Live</button>
+    <button class="tab" data-tab="canvases">Canvases <span id="canvasCount" class="pill-count">0</span></button>
+    <button class="tab" data-tab="skills">Skills</button>
+    <button class="tab" data-tab="offline">Offline</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <main id="mainContent" class="content">
+    <section id="tab-live" class="panel active"></section>
+    <section id="tab-canvases" class="panel"></section>
+    <section id="tab-skills" class="panel"></section>
+    <section id="tab-offline" class="panel"></section>
+    <section id="tab-settings" class="panel"></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="defaults.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

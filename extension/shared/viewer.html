@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Viewer — Interactive_UI_for_Gemini</title>
+  <link rel="stylesheet" href="studio.css">
+  <style>
+    body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .viewer-body { flex: 1; display: flex; min-height: 0; background: #07090F; }
+    .viewer-editor { width: 40%; min-width: 260px; display: flex; flex-direction: column; border-right: 1px solid var(--border); }
+    .viewer-editor textarea { flex: 1; border: 0; border-radius: 0; height: 100%; }
+    .viewer-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; }
+    .viewer-stage iframe { width: 100%; height: 100%; border: 0; }
+    .viewer-stage.mobile { padding: 16px; }
+    .viewer-stage.mobile iframe { width: 390px; max-width: 100%; height: min(820px, 100%); border-radius: 20px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span id="typeBadge" class="badge html">HTML</span>
+      <h1 id="canvasTitle">Loading canvas…</h1>
+    </div>
+    <div class="btn-group">
+      <button id="toggleEditorBtn" class="btn">Edit Code</button>
+      <button id="viewportBtn" class="btn">Desktop</button>
+      <button id="backdropBtn" class="btn">BG: obsidian</button>
+      <button id="replayBtn" class="btn">Replay</button>
+      <button id="copyBtn" class="btn">Copy</button>
+      <button id="downloadBtn" class="btn primary">Download</button>
+    </div>
+  </header>
+  <div class="viewer-body">
+    <div id="editorPane" class="viewer-editor hidden">
+      <textarea id="codeEditor" spellcheck="false"></textarea>
+    </div>
+    <div id="stage" class="viewer-stage"></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="defaults.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

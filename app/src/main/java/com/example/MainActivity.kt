@@ -289,6 +289,7 @@ private fun PrismAppHost(viewModel: PrismViewModel) {
                         onOpenSettings = viewModel::openSettingsSheet,
                         onOpenPasteDialog = { viewModel.openPasteDialog("") },
                         onDismissAuthNotice = viewModel::dismissAuthNotice,
+                        onMessage = viewModel::emitMessage,
                         modifier = Modifier.zIndex(if (selectedTab == PrismTab.LIVE) 1f else 0f)
                     )
 

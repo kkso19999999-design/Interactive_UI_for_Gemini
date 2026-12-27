@@ -1,12 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Interactive_UI_for_Gemini",
-  "version": "1.0.0",
-  "description": "Obsidian Studio for gemini.google.com: inline & full-screen sandboxed HTML/SVG multi-canvas previews, Preview Only mode, skill prompt injection, and offline chat snapshots.",
+  "name": "Interactive UI for Gemini",
+  "version": "1.0.1",
+  "description": "Unofficial companion tool for Google Gemini (not affiliated with Google). Sandboxed HTML/SVG canvas previews, Preview Only mode, skill prompts, and offline snapshots.",
   "permissions": [
     "storage",
     "activeTab",
-    "tabs",
     "sidePanel",
     "contextMenus"
   ],

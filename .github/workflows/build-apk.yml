@@ -3,15 +3,24 @@ name: Build Android APK
 on:
   push:
     branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
 jobs:
   build-debug-apk:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
+    defaults:
+      run:
+        working-directory: android
 
     steps:
       - name: Checkout repository
@@ -25,6 +34,8 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: android
 
       - name: Ensure Android SDK licenses are accepted
         run: |
@@ -42,5 +53,20 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Interactive_UI_for_Gemini-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Publish APK to repository root
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        working-directory: .
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Interactive_UI_for_Gemini.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Interactive_UI_for_Gemini.apk
+          if git diff --cached --quiet; then
+            echo "APK unchanged; nothing to commit."
+          else
+            git commit -m "Update compiled Interactive_UI_for_Gemini.apk [skip ci]"
+            git push origin HEAD:main
+          fi
